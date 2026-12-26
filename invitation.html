@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邀请函分步绘制器 · 实验八</title>
+  <link rel="stylesheet" href="invitation.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>邀请函分步绘制器</h1>
+        <p>Canvas 基础与 DOM 事件 · 移动互联网开发实验八</p>
+      </div>
+    </div>
+    <span class="header-chip" aria-hidden="true">540 × 960 · DPR 2</span>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel steps-panel" aria-label="绘制步骤">
+      <div class="panel-heading">
+        <h2>绘制步骤</h2>
+        <span class="panel-hint">7 步</span>
+      </div>
+      <ol class="step-list">
+        <li>
+          <button type="button" class="step-btn" data-step="1">
+            <span class="step-no">5.1</span><span class="step-name">介绍</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-btn" data-step="2">
+            <span class="step-no">5.2</span><span class="step-name">坐标系</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-btn" data-step="3">
+            <span class="step-no">5.3.1</span><span class="step-name">直线</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-btn" data-step="4">
+            <span class="step-no">5.3.2</span><span class="step-name">矩形</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-btn" data-step="5">
+            <span class="step-no">5.3.3</span><span class="step-name">弧形</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-btn" data-step="6">
+            <span class="step-no">5.3.4</span><span class="step-name">文本</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-btn" data-step="7">
+            <span class="step-no">5.3.5</span><span class="step-name">图像</span>
+          </button>
+        </li>
+      </ol>
+      <p class="steps-tip">点击步骤按钮，或按键盘 ← / → 切换；每一步都会清屏后按图层顺序重画。</p>
+    </aside>
+
+    <section class="panel stage-panel" aria-label="画布预览">
+      <div class="canvas-shell">
+        <canvas id="scene" width="1080" height="1920" aria-label="邀请函画布"></canvas>
+      </div>
+      <div class="stage-controls" role="group" aria-label="绘制控制">
+        <button type="button" class="ctrl-btn" id="prevBtn" disabled>← 上一步</button>
+        <button type="button" class="ctrl-btn" id="nextBtn">下一步 →</button>
+        <button type="button" class="ctrl-btn ctrl-btn--primary" id="allBtn">全部绘制</button>
+        <button type="button" class="ctrl-btn ctrl-btn--ghost" id="clearBtn">清空重来</button>
+      </div>
+      <p class="step-status" id="stepStatus" aria-live="polite">当前步骤：尚未开始</p>
+    </section>
+
+    <aside class="panel info-panel" aria-label="步骤说明">
+      <div class="info-top">
+        <span class="info-badge" id="infoBadge">准备就绪</span>
+        <span class="info-count" id="infoCount">0 / 7</span>
+      </div>
+      <h2 class="info-title" id="infoTitle">开始绘制</h2>
+      <p class="info-desc" id="infoDesc"></p>
+
+      <div class="info-section">
+        <h3>涉及 API</h3>
+        <div class="api-tags" id="apiTags"></div>
+      </div>
+
+      <div class="info-section">
+        <h3>关键代码</h3>
+        <pre class="code-block"><code id="codeBlock"></code></pre>
+      </div>
+
+      <div class="info-section info-pitfall">
+        <h3>易错点</h3>
+        <p id="pitfallText"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="invitation.js"></script>
+</body>
+</html>

@@ -19,9 +19,11 @@
 
 ```
 invitation/
+├── index.html             Pages 入口，自动跳转到 invitation.html
 ├── invitation.html        页面结构：三栏布局（步骤 / 画布 / 说明）
 ├── invitation.css         样式与响应式
 ├── invitation.js          绘图与交互脚本
+├── .nojekyll              告诉 GitHub Pages 跳过 Jekyll 处理
 ├── screenshots/           效果截图
 │   ├── preview.png        桌面端整体效果图
 │   ├── step1-desktop.png ~ step7-desktop.png   各步骤截图
@@ -41,7 +43,9 @@ invitation/
 
 项目已发布到 GitHub Pages：
 
-<https://nek118.github.io/invitation-exp8/>
+<https://nek118.github.io/invitation-exp8/invitation.html>
+
+根地址 <https://nek118.github.io/invitation-exp8/> 通过 `index.html` 自动跳转到页面。
 
 把仓库 Settings → Pages 的 Source 设置为 `main` 分支的根目录即可得到同样的访问地址。
 
